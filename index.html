@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera — Systems & Hypermedia Architect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" defer src="https://cdn.jsdelivr.net/gh/starfederation/datastar@v0.19.9/bundles/datastar.js"></script>
+
+  <style>
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body 
+  class="bg-[#09090b] text-zinc-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 antialiased min-h-screen bg-grid relative overflow-x-hidden"
+  data-signals="{'activeFilter': 'all', 'copied': false, 'contactStatus': ''}"
+>
+  <!-- Ambient Top Glow -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-indigo-600/15 blur-[120px] pointer-events-none rounded-full -z-10"></div>
+
+  <!-- Floating Nav -->
+  <header class="fixed top-6 inset-x-0 z-50 flex justify-center px-4">
+    <nav class="flex items-center gap-6 px-4 py-2 rounded-full border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-md shadow-2xl text-xs font-medium text-zinc-300">
+      <a href="#about" class="hover:text-white transition">About</a>
+      <a href="#work" class="hover:text-white transition">Work</a>
+      <a href="#contact" class="hover:text-white transition">Contact</a>
+      <div class="h-3 w-px bg-zinc-800"></div>
+      <button 
+        data-on-click="navigator.clipboard.writeText('alex@dev.sh'); $copied = true; setTimeout(() => $copied = false, 2000)"
+        class="flex items-center gap-2 text-zinc-400 hover:text-white transition"
+      >
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span data-text="$copied ? 'Copied Email!' : 'Available for hire'">Available for hire</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="about" class="pt-36 pb-16 max-w-5xl mx-auto px-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/60 text-xs text-zinc-400 mb-6">
+      <i data-lucide="terminal" class="w-3.5 h-3.5 text-indigo-400"></i>
+      <span>Hypermedia & Distributed Systems</span>
+    </div>
+
+    <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
+      Building software with <br />
+      <span class="bg-gradient-to-r from-zinc-100 via-zinc-400 to-zinc-600 bg-clip-text text-transparent">hypermedia simplicity</span> & scale.
+    </h1>
+
+    <p class="max-w-xl text-zinc-400 text-base sm:text-lg leading-relaxed mb-8">
+      Full-stack engineer building low-latency reactive frontends powered by modern SSE and hypermedia engines without heavy client-side bundles.
+    </p>
+
+    <div class="flex items-center gap-4">
+      <a href="#work" class="px-5 py-2.5 rounded-lg bg-white text-zinc-950 font-medium text-sm hover:bg-zinc-200 transition">View Projects</a>
+      <a href="https://github.com" target="_blank" class="px-5 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/40 text-zinc-300 font-medium text-sm hover:border-zinc-700 hover:text-white transition flex items-center gap-2">
+        <i data-lucide="github" class="w-4 h-4"></i> GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- Bento Grid Projects (Datastar Filterable) -->
+  <section id="work" class="py-12 max-w-5xl mx-auto px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">Selected Works</h2>
+        <p class="text-sm text-zinc-400 mt-1">Real-time architecture and interactive experiments.</p>
+      </div>
+
+      <!-- Datastar Filter Tabs -->
+      <div class="flex gap-1.5 p-1 bg-zinc-900/80 border border-zinc-800 rounded-xl text-xs">
+        <button data-on-click="$activeFilter = 'all'" data-class="{ 'bg-zinc-800 text-white': $activeFilter === 'all', 'text-zinc-400': $activeFilter !== 'all' }" class="px-3 py-1.5 rounded-lg font-medium transition">All</button>
+        <button data-on-click="$activeFilter = 'systems'" data-class="{ 'bg-zinc-800 text-white': $activeFilter === 'systems', 'text-zinc-400': $activeFilter !== 'systems' }" class="px-3 py-1.5 rounded-lg font-medium transition">Systems</button>
+        <button data-on-click="$activeFilter = 'frontend'" data-class="{ 'bg-zinc-800 text-white': $activeFilter === 'frontend', 'text-zinc-400': $activeFilter !== 'frontend' }" class="px-3 py-1.5 rounded-lg font-medium transition">Frontend</button>
+        <button data-on-click="$activeFilter = 'streaming'" data-class="{ 'bg-zinc-800 text-white': $activeFilter === 'streaming', 'text-zinc-400': $activeFilter !== 'streaming' }" class="px-3 py-1.5 rounded-lg font-medium transition">Streaming</button>
+      </div>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Project 1 -->
+      <div data-show="$activeFilter === 'all' || $activeFilter === 'systems'" class="md:col-span-2 group rounded-2xl border border-zinc-800/80 bg-zinc-900/20 p-6 backdrop-blur-sm hover:border-zinc-700 hover:bg-zinc-900/40 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono text-zinc-500 uppercase">SYSTEMS</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-white transition"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Nova Broker</h3>
+          <p class="text-zinc-400 text-sm">Low-latency streaming pub/sub event broker with Server-Sent-Events hypermedia pipelines.</p>
+        </div>
+        <div class="mt-6 flex gap-2">
+          <span class="px-2 py-0.5 text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Go</span>
+          <span class="px-2 py-0.5 text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Datastar</span>
+          <span class="px-2 py-0.5 text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Docker</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div data-show="$activeFilter === 'all' || $activeFilter === 'frontend'" class="md:col-span-1 group rounded-2xl border border-zinc-800/80 bg-zinc-900/20 p-6 backdrop-blur-sm hover:border-zinc-700 hover:bg-zinc-900/40 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono text-zinc-500 uppercase">FRONTEND</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-white transition"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Vapor UI</h3>
+          <p class="text-zinc-400 text-sm">Lightweight reactive design primitives tailored for server-driven UI architectures.</p>
+        </div>
+        <div class="mt-6 flex gap-2">
+          <span class="px-2 py-0.5 text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Tailwind</span>
+          <span class="px-2 py-0.5 text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Nunjucks</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div data-show="$activeFilter === 'all' || $activeFilter === 'streaming'" class="md:col-span-3 group rounded-2xl border border-zinc-800/80 bg-zinc-900/20 p-6 backdrop-blur-sm hover:border-zinc-700 hover:bg-zinc-900/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono text-zinc-500 uppercase">STREAMING</span>
+            <span class="text-[10px] px-1.5 py-0.5 bg-emerald-500/10 text-emerald-400 rounded border border-emerald-500/20">Active</span>
+          </div>
+          <h3 class="text-lg font-semibold text-white">Live Pulse Metrics</h3>
+          <p class="text-zinc-400 text-sm mt-1">Real-time dynamic metric visualizer streaming instantaneous signals directly to the browser DOM.</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="px-2 py-0.5 text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">Rust</span>
+          <span class="px-2 py-0.5 text-[11px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400 rounded">SSE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Contact Section -->
+  <section id="contact" class="py-20 max-w-xl mx-auto px-6 text-center">
+    <div class="border border-zinc-800 bg-zinc-900/30 rounded-3xl p-8 backdrop-blur-md">
+      <h2 class="text-2xl font-bold tracking-tight text-white mb-2">Let's connect</h2>
+      <p class="text-sm text-zinc-400 mb-6">Interested in hypermedia architectures or need full-stack consulting?</p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input 
+          type="email" 
+          placeholder="your.email@domain.com" 
+          class="flex-1 px-4 py-2.5 text-sm bg-zinc-950/80 border border-zinc-800 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition"
+        />
+        <button 
+          data-on-click="$contactStatus = 'Message received! Will get back to you shortly.'"
+          class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-xl transition cursor-pointer"
+        >
+          Send
+        </button>
+      </div>
+      <p data-text="$contactStatus" class="mt-4 text-xs font-mono text-emerald-400 transition-all min-h-[1rem]"></p>
+    </div>
+  </section>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
